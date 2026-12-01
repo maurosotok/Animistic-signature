@@ -8,6 +8,9 @@ each page. The old individual HTML files are now routes to that shared template.
 
 Use Node.js 18 or newer. Run `npm install` once, then `npm start`.
 The default address is `http://localhost:3000`; set `PORT` to change it.
+The home page at `/` lists every employee in a clickable card. Cards are generated
+from the JSON employee list and link directly to each signature. Edit the home
+page layout in `templates/home.html`.
 
 | Employee | Signature URL | Existing URL (still works) |
 | --- | --- | --- |

@@ -35,6 +35,31 @@ async function createFixture(t) {
   return { dataPath, templatePath };
 }
 
+test("home cards link to every signature and follow JSON employee changes", async (t) => {
+  const fixture = await createFixture(t);
+  const baseUrl = await startServer(t, fixture);
+  const response = await fetch(baseUrl);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.equal((html.match(/class="signature-card"/g) || []).length, Object.keys(data.employees).length);
+  for (const [slug, employee] of Object.entries(data.employees)) {
+    assert.ok(html.includes(`href="/signatures/${slug}"`));
+    assert.ok(html.includes(`${employee.first_name} ${employee.last_name}`));
+    assert.equal((await fetch(`${baseUrl}/signatures/${slug}`)).status, 200);
+  }
+  const updated = structuredClone(data);
+  updated.employees["new-person"] = {
+    ...updated.employees["sarah-johnson"],
+    first_name: "New <Person>",
+    title: "Research & Sales",
+  };
+  await writeFile(fixture.dataPath, JSON.stringify(updated));
+  const refreshed = await (await fetch(baseUrl)).text();
+  assert.ok(refreshed.includes('href="/signatures/new-person"'));
+  assert.ok(refreshed.includes("New &lt;Person&gt;"));
+  assert.ok(refreshed.includes("Research &amp; Sales"));
+});
+
 test("every employee has a rendered signature at both their current and readable URLs", async (t) => {
   const baseUrl = await startServer(t);
 

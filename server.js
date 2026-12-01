@@ -3,15 +3,30 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { renderSignature } from "./lib/signatures.js";
+import { renderHome } from "./lib/home.js";
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 
 export function createApp({
   dataPath = path.join(directory, "animistic_signature.json"),
   templatePath = path.join(directory, "templates", "signature.html"),
+  homePath = path.join(directory, "templates", "home.html"),
   publicDirectory = path.join(directory, "public"),
 } = {}) {
   const app = express();
+
+  app.get("/", async (req, res, next) => {
+    try {
+      const [data, template] = await Promise.all([
+        readFile(dataPath, "utf8"),
+        readFile(homePath, "utf8"),
+      ]);
+      const { employees } = JSON.parse(data);
+      res.set("Cache-Control", "no-store").type("html").send(renderHome(template, employees));
+    } catch (error) {
+      next(error);
+    }
+  });
 
   app.get(["/signatures/:employee", "/:legacyFile.html"], async (req, res, next) => {
     try {

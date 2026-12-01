@@ -48,15 +48,7 @@
     }
   },
   "employees": {
-    "kristen-martin": {
-      "legacy_path": "/Signature-Kristen-Martin.html",
-      "first_name": "Kristen",
-      "last_name": "Martin",
-      "title": "Lab & Formulations Manager",
-      "phone_display": "+1 (479) 455-2116",
-      "phone_tel": "+14794552116",
-      "email": "kristen.martin@animistic.co"
-    },
+    
     "marissa-dvorak": {
       "legacy_path": "/Signature-Marissa-dvorak.html",
       "first_name": "Marissa",

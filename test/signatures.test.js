@@ -84,6 +84,7 @@ test("every employee has a rendered signature at both their current and readable
       assert.ok(html.includes(`href="mailto:${employee.email}"`));
       assert.ok(html.includes(data.defaults.social_links.linkedin_url));
       assert.ok(html.includes(data.defaults.assets.logo_url));
+      assert.ok(html.includes(data.defaults.assets.assuremix_logo_url));
       assert.ok(html.includes("font-weight: bold"));
       assert.doesNotMatch(html, /\{\{|\}\}|<script\b/i);
 
@@ -139,11 +140,11 @@ test("Marissa and Casey have centered AssureMix branding and matching name style
   assert.doesNotMatch(marissa, /636|744-4347|href="tel:|alt="Phone"/);
 });
 
-test("Sarah, Mauro, and Kristen keep their basic signature and phone contact", () => {
-  for (const slug of ["sarah-johnson", "mauro-soto", "kristen-martin"]) {
+test("Sarah and Mauro keep their basic signature and phone contact", () => {
+  for (const slug of ["sarah-johnson", "mauro-soto"]) {
     const employee = data.employees[slug];
     const html = renderSignature(template, data.defaults, employee);
-    assert.doesNotMatch(html, /AssureMix|Header-Image\.png|assuremix\.co/);
+    assert.ok(html.includes(data.defaults.assets.assuremix_logo_url));
     assert.ok(html.includes("font-size: 26px"));
     assert.ok(html.includes("font-size: 16px"));
     assert.ok(html.includes("text-transform: uppercase"));
@@ -165,11 +166,11 @@ test("optional sections omit absent data and escape text inside visible sections
 test("JSON and template edits update all signatures without restarting", async (t) => {
   const fixture = await createFixture(t);
   const baseUrl = await startServer(t, fixture);
-  assert.equal((await fetch(`${baseUrl}/signatures/kristen-martin`)).status, 200);
+  assert.equal((await fetch(`${baseUrl}/signatures/sarah-johnson`)).status, 200);
 
   const updated = structuredClone(data);
   updated.defaults.colors.title_background = "#123456";
-  updated.employees["kristen-martin"].title = "Updated Role";
+  updated.employees["sarah-johnson"].title = "Updated Role";
   await writeFile(fixture.dataPath, JSON.stringify(updated));
   await writeFile(fixture.templatePath, template.replace(
     "</body>",

@@ -39,14 +39,15 @@ Archived pages under `public/Old/` remain unchanged.
   example, Marissa overrides `banner_link_url` and `assets.banner_alt` for Assuremix.
 
 Titles use black, bold text. Marissa and Casey have matching 24px mixed-case names
-and a centered AssureMix logo below the Animistic tagline. Casey's `credentials`
+and all signatures have a centered AssureMix logo below the Animistic tagline. Casey's `credentials`
 field displays **Ph.D.** in bold after his last name, and his title includes
 `President & CEO | Animal Scientist`.
 
-Sarah, Mauro, and Kristen retain the basic name styling and Animistic branding.
+Sarah, Mauro, and Kristen retain the basic name styling and phone contact.
 These options are controlled by each employee's JSON entry:
 
-- `show_assuremix_logo`: show the additional logo, linked to `assuremix_url`.
+- `show_assuremix_logo`: enabled by default for every employee; shows the additional
+  logo, linked to `assuremix_url`.
 - `use_website_contact`: replace the phone row with `contact_website_display`,
   linked to `contact_website_url`, using the website icon. Only Marissa enables
   this option; everyone else uses `phone_display` and `phone_tel`.

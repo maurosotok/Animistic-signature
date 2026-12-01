@@ -3,7 +3,7 @@
     "website_url": "https://animistic.co/",
     "banner_link_url": "https://animistic.co/",
     "assuremix_url": "https://assuremix.co",
-    "show_assuremix_logo": false,
+    "show_assuremix_logo": true,
     "use_website_contact": false,
     "credentials": "",
     "layout": {

@@ -1,72 +1,129 @@
 {
-  "first_name": "Name",
-  "last_name": "Surname",
-  "title": "Title / Position",
-  "title_link_url": "https://animistic.co",
-  "phone_display": "+1 (000) 000 0000",
-  "phone_tel": "+10000000000",
-  "email": "name.surname@animistic.co",
-  "website_url": "https://animistic.co",
-
-  "assets": {
-    "logo_mark_url": "https://animistic.co/path/to/animistic_mark.png",
-    "heart_icon_url": "https://animistic.co/path/to/heart_icon.png",
-
-    "icon_phone_url": "https://animistic.co/path/to/icon_phone.png",
-    "icon_email_url": "https://animistic.co/path/to/icon_email.png",
-
-    "social_linkedin_icon_url": "https://animistic.co/path/to/social_linkedin.png",
-    "social_facebook_icon_url": "https://animistic.co/path/to/social_facebook.png",
-    "social_youtube_icon_url": "https://animistic.co/path/to/social_youtube.png",
-    "social_instagram_icon_url": "https://animistic.co/path/to/social_instagram.png",
-    "social_podcast_icon_url": "https://animistic.co/path/to/social_podcast.png"
+  "defaults": {
+    "website_url": "https://animistic.co/",
+    "banner_link_url": "https://animistic.co/",
+    "assuremix_url": "https://assuremix.co",
+    "show_assuremix_logo": false,
+    "use_website_contact": false,
+    "credentials": "",
+    "layout": {
+      "width": 424,
+      "logo_column_width": 160,
+      "logo_width": 149,
+      "assuremix_logo_width": 134
+    },
+    "typography": {
+      "first_name_size": 26,
+      "last_name_size": 16,
+      "name_weight": 700,
+      "first_name_transform": "uppercase"
+    },
+    "assets": {
+      "logo_url": "https://animistic.co/wp-content/uploads/2026/01/Website-Image-11.png",
+      "logo_alt": "Animistic Logo",
+      "assuremix_logo_url": "https://animistic.co/wp-content/uploads/2026/12/Header-Image.png",
+      "assuremix_logo_alt": "AssureMix",
+      "banner_url": "https://animistic.co/wp-content/uploads/2026/01/Website-Image-16.png",
+      "banner_alt": "Animistic",
+      "phone_icon_url": "https://img.icons8.com/ios-filled/50/003eae/apple-phone.png",
+      "website_icon_url": "https://img.icons8.com/ios-filled/50/003eae/domain.png",
+      "email_icon_url": "https://img.icons8.com/ios-filled/50/003eae/apple-mail.png",
+      "linkedin_icon_url": "https://img.icons8.com/ios-filled/50/003eae/linkedin.png",
+      "facebook_icon_url": "https://img.icons8.com/ios-filled/50/003eae/facebook-new.png",
+      "youtube_icon_url": "https://img.icons8.com/ios-filled/50/003eae/youtube-play.png",
+      "instagram_icon_url": "https://img.icons8.com/external-tal-revivo-bold-tal-revivo/48/003eae/external-instagram-a-popular-social-networking-service-with-magic-filters-logo-bold-tal-revivo.png",
+      "podcast_icon_url": "https://img.icons8.com/glyph-neue/64/003eae/browse-podcasts.png"
+    },
+    "social_links": {
+      "linkedin_url": "https://www.linkedin.com/company/animisticnutrition",
+      "facebook_url": "https://www.facebook.com/animisticnutrition/",
+      "youtube_url": "https://www.youtube.com/@ANIMISTICanimalnutrition",
+      "instagram_url": "https://www.instagram.com/animistic.co/",
+      "podcast_url": "https://www.buzzsprout.com/1310206/"
+    },
+    "colors": {
+      "primary": "#003eae",
+      "title_background": "#ff5ca8",
+      "title_text": "#000000"
+    }
   },
-
-  "social_links": {
-    "linkedin_url": "https://www.linkedin.com/company/animistic",
-    "facebook_url": "https://www.facebook.com/animistic",
-    "youtube_url": "https://www.youtube.com/@animistic",
-    "instagram_url": "https://www.instagram.com/animistic",
-    "podcast_url": "https://animistic.co/podcast"
-  },
-
-  "colors": {
-    "deep_see_blue": "#003eae",
-    "bright_pink": "#ff5ca8",
-    "deep_blue": "#1b56cc",
-    "blue": "#246cde",
-    "sky_blue": "#3f8cff",
-    "hot_pink": "#ff3d7f",
-    "light_orange": "#ffb060",
-    "purple": "#a23be7",
-    "off_white": "#f1f2f2"
-  },
-
-  "placeholders": {
-    "FIRST_NAME": "%%FIRST_NAME%%",
-    "LAST_NAME": "%%LAST_NAME%%",
-    "TITLE": "%%TITLE%%",
-    "TITLE_LINK_URL": "%%TITLE_LINK_URL%%",
-    "PHONE_DISPLAY": "%%PHONE_DISPLAY%%",
-    "PHONE_TEL": "%%PHONE_TEL%%",
-    "EMAIL": "%%EMAIL%%",
-    "WEBSITE_URL": "%%WEBSITE_URL%%",
-
-    "LOGO_MARK_URL": "%%LOGO_MARK_URL%%",
-    "HEART_ICON_URL": "%%HEART_ICON_URL%%",
-    "ICON_PHONE_URL": "%%ICON_PHONE_URL%%",
-    "ICON_EMAIL_URL": "%%ICON_EMAIL_URL%%",
-
-    "SOCIAL_LINKEDIN_URL": "%%SOCIAL_LINKEDIN_URL%%",
-    "SOCIAL_FACEBOOK_URL": "%%SOCIAL_FACEBOOK_URL%%",
-    "SOCIAL_YOUTUBE_URL": "%%SOCIAL_YOUTUBE_URL%%",
-    "SOCIAL_INSTAGRAM_URL": "%%SOCIAL_INSTAGRAM_URL%%",
-    "SOCIAL_PODCAST_URL": "%%SOCIAL_PODCAST_URL%%",
-
-    "SOCIAL_LINKEDIN_ICON_URL": "%%SOCIAL_LINKEDIN_ICON_URL%%",
-    "SOCIAL_FACEBOOK_ICON_URL": "%%SOCIAL_FACEBOOK_ICON_URL%%",
-    "SOCIAL_YOUTUBE_ICON_URL": "%%SOCIAL_YOUTUBE_ICON_URL%%",
-    "SOCIAL_INSTAGRAM_ICON_URL": "%%SOCIAL_INSTAGRAM_ICON_URL%%",
-    "SOCIAL_PODCAST_ICON_URL": "%%SOCIAL_PODCAST_ICON_URL%%"
+  "employees": {
+    "kristen-martin": {
+      "legacy_path": "/Signature-Kristen-Martin.html",
+      "first_name": "Kristen",
+      "last_name": "Martin",
+      "title": "Lab & Formulations Manager",
+      "phone_display": "+1 (479) 455-2116",
+      "phone_tel": "+14794552116",
+      "email": "kristen.martin@animistic.co"
+    },
+    "marissa-dvorak": {
+      "legacy_path": "/Signature-Marissa-dvorak.html",
+      "first_name": "Marissa",
+      "last_name": "Dvorak",
+      "title": "Brand & Marketing Manager | Sales Rep",
+      "show_assuremix_logo": true,
+      "use_website_contact": true,
+      "contact_website_url": "https://assuremix.co",
+      "contact_website_display": "assuremix.co",
+      "layout": {
+        "width": 560,
+        "logo_column_width": 170,
+        "logo_width": 164,
+        "assuremix_logo_width": 148
+      },
+      "typography": {
+        "first_name_size": 24,
+        "last_name_size": 24,
+        "name_weight": 400,
+        "first_name_transform": "none"
+      },
+      "email": "marissa.dvorak@animistic.co",
+      "banner_link_url": "https://assuremix.co",
+      "assets": {
+        "banner_alt": "Assuremix"
+      }
+    },
+    "sarah-johnson": {
+      "legacy_path": "/Signature-Sarah-Johnson.html",
+      "first_name": "Sarah",
+      "last_name": "Johnson",
+      "title": "Marketing & Sales Associate",
+      "phone_display": "+1 (479) 283-3936",
+      "phone_tel": "+14792833936",
+      "email": "sarah.johnson@animistic.co"
+    },
+    "casey-bradley": {
+      "legacy_path": "/Signature-Casey-Bradley.html",
+      "first_name": "Casey",
+      "last_name": "Bradley",
+      "credentials": "Ph.D.",
+      "title": "President & CEO | Animal Scientist",
+      "show_assuremix_logo": true,
+      "layout": {
+        "width": 560,
+        "logo_column_width": 170,
+        "logo_width": 164,
+        "assuremix_logo_width": 148
+      },
+      "typography": {
+        "first_name_size": 24,
+        "last_name_size": 24,
+        "name_weight": 400,
+        "first_name_transform": "none"
+      },
+      "phone_display": "+1 (479) 366-8488",
+      "phone_tel": "+14793668488",
+      "email": "casey@animistic.co"
+    },
+    "mauro-soto": {
+      "legacy_path": "/animistic_signature.html",
+      "first_name": "Mauro",
+      "last_name": "Soto",
+      "title": "Technology Manager",
+      "phone_display": "+504 9491 6295",
+      "phone_tel": "+50494916295",
+      "email": "mauro@animistic.co"
+    }
   }
 }

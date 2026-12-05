@@ -1,13 +1,19 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{first_name}} {{last_name}}{{#if credentials}}, {{credentials}}{{/if}} | Animistic Signature</title>
+  </head>
   <body style="margin: 0; padding: 0">
     <table
       role="presentation"
       cellpadding="0"
       cellspacing="0"
       border="0"
-      width="504"
+      width="{{layout.width}}"
       style="
-        width: 424px;
+        width: {{layout.width}}px;
         background-color: #ffffff;
         font-family: Roboto, Arial, Helvetica, sans-serif;
       "
@@ -17,18 +23,38 @@
           valign="top"
           style="
             padding: 5px 5px 8px 0px;
-            width: 160px;
+            width: {{layout.logo_column_width}}px;
             background-color: #ffffff;
           "
         >
-          <a href="https://animistic.co/" style="text-decoration: none">
-            <img
-              src="https://animistic.co/wp-content/uploads/2026/01/Website-Image-11.png"
-              width="149"
-              alt="Animistic Logo"
-              style="display: block; border: 0"
-            />
-          </a>
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="{{layout.logo_width}}">
+            <tr>
+              <td align="center">
+                <a href="{{website_url}}" style="text-decoration: none">
+                  <img
+                    src="{{assets.logo_url}}"
+                    width="{{layout.logo_width}}"
+                    alt="{{assets.logo_alt}}"
+                    style="display: block; border: 0"
+                  />
+                </a>
+              </td>
+            </tr>
+            {{#if show_assuremix_logo}}
+            <tr>
+              <td align="center" style="padding: 4px 0 0">
+                <a href="{{assuremix_url}}" style="text-decoration: none">
+                  <img
+                    src="{{assets.assuremix_logo_url}}"
+                    width="{{layout.assuremix_logo_width}}"
+                    alt="{{assets.assuremix_logo_alt}}"
+                    style="display: block; border: 0"
+                  />
+                </a>
+              </td>
+            </tr>
+            {{/if}}
+          </table>
         </td>
         <td
           valign="top"
@@ -55,24 +81,24 @@
                     <td style="padding: 0">
                       <span
                         style="
-                          font-size: 26px;
-                          color: #003eae;
-                          text-transform: uppercase;
-                          font-weight: 700;
+                          font-size: {{typography.first_name_size}}px;
+                          color: {{colors.primary}};
+                          text-transform: {{typography.first_name_transform}};
+                          font-weight: {{typography.name_weight}};
                           line-height: 42px;
                         "
                       >
-                        CASEY
+                        {{first_name}}
                       </span>
                       <span
                         style="
-                          font-size: 16px;
-                          color: #003eae;
-                          font-weight: 700;
+                          font-size: {{typography.last_name_size}}px;
+                          color: {{colors.primary}};
+                          font-weight: {{typography.name_weight}};
                           line-height: 42px;
                         "
                       >
-                        Bradley, Ph.D.
+                        {{last_name}}{{#if credentials}}, <strong style="font-weight: 700">{{credentials}}</strong>{{/if}}
                       </span>
                     </td>
                   </tr>
@@ -85,24 +111,25 @@
                       >
                         <tr>
                           <td
-                            bgcolor="#ff5ca8"
+                            bgcolor="{{colors.title_background}}"
                             style="
-                              background-color: #ff5ca8;
+                              background-color: {{colors.title_background}};
                               border-radius: 20px;
                             "
                           >
                             <span
                               style="
                                 display: inline-block;
-                                color: #ffffff;
+                                color: {{colors.title_text}};
                                 font-size: 11px;
+                                font-weight: bold;
                                 line-height: 13px;
                                 padding: 8px 20px;
                                 font-family:
                                   Roboto, Arial, Helvetica, sans-serif;
                               "
                             >
-                              President & CEO
+                              <strong>{{title}}</strong>
                             </span>
                           </td>
                         </tr>
@@ -119,24 +146,27 @@
                         <tr>
                           <td style="padding-right: 8px">
                             <img
-                              src="https://img.icons8.com/ios-filled/50/003eae/apple-phone.png"
+                              src="{{contact.icon_url}}"
                               width="16"
                               height="16"
-                              alt="Phone"
+                              alt="{{contact.icon_alt}}"
                               style="display: block"
                             />
                           </td>
                           <td>
                             <a
-                              href="tel:14793668488"
+                              href="{{contact.url}}"
                               style="
                                 text-decoration: none;
-                                color: #003eae;
+                                color: {{colors.primary}};
                                 font-size: 11px;
                                 line-height: 14px;
+                                mso-line-height-rule: exactly;
+                                font-family:
+                                  Roboto, Arial, Helvetica, sans-serif;
                               "
                             >
-                              +1 (479) 366-8488
+                              {{contact.display}}
                             </a>
                           </td>
                         </tr>
@@ -153,7 +183,7 @@
                         <tr>
                           <td style="padding-right: 8px">
                             <img
-                              src="https://img.icons8.com/ios-filled/50/003eae/apple-mail.png"
+                              src="{{assets.email_icon_url}}"
                               width="16"
                               height="16"
                               alt="Email"
@@ -162,15 +192,18 @@
                           </td>
                           <td>
                             <a
-                              href="mailto:casey@animistic.co"
+                              href="mailto:{{email}}"
                               style="
                                 text-decoration: none;
-                                color: #003eae;
+                                color: {{colors.primary}};
                                 font-size: 11px;
                                 line-height: 14px;
+                                mso-line-height-rule: exactly;
+                                font-family:
+                                  Roboto, Arial, Helvetica, sans-serif;
                               "
                             >
-                              casey@animistic.co
+                              {{email}}
                             </a>
                           </td>
                         </tr>
@@ -187,52 +220,82 @@
                 <table role="presentation" cellpadding="0" cellspacing="0">
                   <tr>
                     <td style="padding-bottom: 6px">
-                      <img
-                        src="https://img.icons8.com/ios-filled/50/003eae/linkedin.png"
-                        width="19"
-                        height="19"
-                        alt="LinkedIn"
-                      />
+                      <a
+                        href="{{social_links.linkedin_url}}"
+                        style="text-decoration: none"
+                      >
+                        <img
+                          src="{{assets.linkedin_icon_url}}"
+                          width="19"
+                          height="19"
+                          alt="LinkedIn"
+                          style="display: block; border: 0"
+                        />
+                      </a>
                     </td>
                   </tr>
                   <tr>
                     <td style="padding-bottom: 6px">
-                      <img
-                        src="https://img.icons8.com/ios-filled/50/003eae/facebook-new.png"
-                        width="19"
-                        height="19"
-                        alt="Facebook"
-                      />
+                      <a
+                        href="{{social_links.facebook_url}}"
+                        style="text-decoration: none"
+                      >
+                        <img
+                          src="{{assets.facebook_icon_url}}"
+                          width="19"
+                          height="19"
+                          alt="Facebook"
+                          style="display: block; border: 0"
+                        />
+                      </a>
                     </td>
                   </tr>
                   <tr>
                     <td style="padding-bottom: 6px">
-                      <img
-                        src="https://img.icons8.com/ios-filled/50/003eae/youtube-play.png"
-                        width="19"
-                        height="19"
-                        alt="YouTube"
-                      />
+                      <a
+                        href="{{social_links.youtube_url}}"
+                        style="text-decoration: none"
+                      >
+                        <img
+                          src="{{assets.youtube_icon_url}}"
+                          width="19"
+                          height="19"
+                          alt="YouTube"
+                          style="display: block; border: 0"
+                        />
+                      </a>
                     </td>
                   </tr>
                   <tr>
                     <td style="padding-bottom: 6px">
-                      <img
-                        src="https://img.icons8.com/external-tal-revivo-bold-tal-revivo/48/003eae/external-instagram-a-popular-social-networking-service-with-magic-filters-logo-bold-tal-revivo.png"
-                        width="19"
-                        height="19"
-                        alt="Instagram"
-                      />
+                      <a
+                        href="{{social_links.instagram_url}}"
+                        style="text-decoration: none"
+                      >
+                        <img
+                          src="{{assets.instagram_icon_url}}"
+                          width="19"
+                          height="19"
+                          alt="Instagram"
+                          style="display: block; border: 0"
+                        />
+                      </a>
                     </td>
                   </tr>
                   <tr>
                     <td>
-                      <img
-                        src="https://img.icons8.com/glyph-neue/64/003eae/browse-podcasts.png"
-                        width="19"
-                        height="19"
-                        alt="Podcast"
-                      />
+                      <a
+                        href="{{social_links.podcast_url}}"
+                        style="text-decoration: none"
+                      >
+                        <img
+                          src="{{assets.podcast_icon_url}}"
+                          width="19"
+                          height="19"
+                          alt="Podcast"
+                          style="display: block; border: 0"
+                        />
+                      </a>
                     </td>
                   </tr>
                 </table>
@@ -243,11 +306,11 @@
       </tr>
       <tr>
         <td colspan="2" style="padding: 0">
-          <a href="https://animistic.co/" style="display: block">
+          <a href="{{banner_link_url}}" style="display: block">
             <img
-              src="https://animistic.co/wp-content/uploads/2026/01/Website-Image-16.png"
+              src="{{assets.banner_url}}"
               width="100%"
-              alt="Animistic"
+              alt="{{assets.banner_alt}}"
               style="display: block; border: 0"
             />
           </a>
